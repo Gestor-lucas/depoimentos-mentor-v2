@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depoimentos | Mentor Podium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0a0e27;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('IMAGEM MENTORES.png') center/cover fixed;
+            z-index: 1;
+            animation: zoomIn 20s ease-out forwards;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.05);
+            }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(15, 0, 25, 0.85) 0%, rgba(26, 0, 51, 0.90) 50%, rgba(15, 0, 25, 0.85) 100%);
+            z-index: 2;
+        }
+
+        /* Arcs decorativos */
+        .hero::before {
+            background: url('IMAGEM MENTORES.png') center/cover;
+            background-attachment: fixed;
+        }
+
+        .arc-1 {
+            position: absolute;
+            top: 50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border: 3px solid rgba(168, 85, 247, 0.4);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .arc-2 {
+            position: absolute;
+            top: 50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            border: 2px solid rgba(236, 72, 153, 0.2);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .hero-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 60px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.6),
+                        0 0 80px rgba(236, 72, 153, 0.4);
+        }
+
+        .hero-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .hero-logo-text .mentor {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-logo-text .podium {
+            font-size: 12px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 60px rgba(168, 85, 247, 0.3);
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .cta-button {
+            padding: 18px 48px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 2px solid rgba(168, 85, 247, 0.8);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%);
+            color: #fff;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.2);
+            animation: slideUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .cta-button:hover {
+            border-color: rgba(236, 72, 153, 1);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.4) 0%, rgba(236, 72, 153, 0.2) 100%);
+            box-shadow: 0 12px 48px rgba(168, 85, 247, 0.4),
+                        0 0 40px rgba(236, 72, 153, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: rgba(168, 85, 247, 0.6);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Depoimentos Section */
+        .depoimentos-section {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a0033 50%, #0a0e27 100%);
+            padding: 120px 80px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .depoimentos-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.05) 100%);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            backdrop-filter: blur(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-item:hover {
+            border-color: rgba(236, 72, 153, 0.8);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.15) 100%);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.4),
+                        0 0 40px rgba(236, 72, 153, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 24px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 0 60px rgba(168, 85, 247, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 48px;
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(168, 85, 247, 0.3);
+            border: 2px solid rgba(168, 85, 247, 0.5);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            background: rgba(236, 72, 153, 0.8);
+            border-color: rgba(236, 72, 153, 1);
+            transform: scale(1.15);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .depoimentos-section {
+                padding: 80px 50px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+            }
+
+            .depoimentos-title {
+                font-size: 36px;
+                margin-bottom: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 80vh;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+                margin-bottom: 40px;
+            }
+
+            .depoimentos-section {
+                padding: 60px 30px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .depoimentos-title {
+                font-size: 28px;
+                margin-bottom: 50px;
+            }
+
+            .arc-1, .arc-2 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="arc-1"></div>
+        <div class="arc-2"></div>
+
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="hero-logo-icon">✓</div>
+                <div class="hero-logo-text">
+                    <div class="mentor">MENTOR</div>
+                    <div class="podium">PODIUM</div>
+                </div>
+            </div>
+
+            <h1 class="hero-title">Evolua com os Melhores.<br>Alcance os 100 Primeiros Assinantes</h1>
+            <button class="cta-button" onclick="document.querySelector('.depoimentos-section').scrollIntoView()">Ver Depoimentos</button>
+        </div>
+
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14m7-7l-7 7-7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Depoimentos Section -->
+    <section class="depoimentos-section">
+        <h2 class="depoimentos-title">Depoimentos de Sucesso</h2>
+
+        <div class="gallery">
+            <!-- Imagem 1 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5033 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 2 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5034 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 3 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5035 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 4 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5036 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 5 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5037 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 6 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5038 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 7 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5039 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 8 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5040 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 9 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato _5041 (1).PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 10 -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="Renato.PNG" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 11 - WhatsApp -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="WhatsApp Image 2026-03-06 at 16.53.17.jpeg" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 12 - WhatsApp -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="WhatsApp Image 2026-03-06 at 16.53.25.jpeg" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 13 - WhatsApp -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="WhatsApp Image 2026-03-06 at 16.53.34.jpeg" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 14 - WhatsApp -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="WhatsApp Image 2026-03-06 at 16.53.42.jpeg" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 15 - WhatsApp -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="WhatsApp Image 2026-03-06 at 16.53.54.jpeg" alt="Depoimento">
+            </div>
+
+            <!-- Imagem 16 - WhatsApp -->
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="WhatsApp Image 2026-03-06 at 16.54.01.jpeg" alt="Depoimento">
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="imageModal" class="modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Depoimento ampliado">
+        </div>
+    </div>
+
+    <script>
+        function openModal(element) {
+            const img = element.querySelector('img');
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+
+            modalImg.src = img.src;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal ao clicar fora da imagem
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Fechar modal com tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
